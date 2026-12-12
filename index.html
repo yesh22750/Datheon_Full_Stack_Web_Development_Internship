@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Alex Rivera — Full-Stack Software Engineer building fast, accessible web applications, distributed APIs, and cloud-native developer tools.">
+  <meta name="theme-color" content="#0b1120">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:title" content="Alex Rivera | Full-Stack Developer Portfolio">
+  <meta property="og:description" content="Explore featured software engineering projects, resume credentials, tech stack skills, and contact details.">
+  <meta property="og:type" content="website">
+
+  <title>Alex Rivera — Full-Stack Developer Portfolio</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('portfolio-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ==================== HEADER & NAVIGATION ==================== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Alex Rivera home">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="brand-text">Alex<span>Rivera</span></span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+          <li><a href="resume.html" class="nav-link nav-link-resume">Resume ↗</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle dark and light theme"
+          aria-pressed="false"
+          title="Switch theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="#about" class="mobile-nav-link">About &amp; Resume</a></li>
+          <li><a href="#skills" class="mobile-nav-link">Tech Stack</a></li>
+          <li><a href="#projects" class="mobile-nav-link">Featured Projects</a></li>
+          <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+          <li><a href="resume.html" class="mobile-nav-link accent">Printable Resume ↗</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="main-content">
+    <!-- ---------- HERO SECTION ---------- -->
+    <section class="hero section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            Available for Full-Stack &amp; Frontend Roles
+          </div>
+
+          <h1 class="hero-title">
+            Building <span class="gradient-text">resilient web apps</span> &amp; clean developer experiences.
+          </h1>
+
+          <p class="hero-subtitle">
+            I’m <strong>Alex Rivera</strong>, a Full-Stack Software Engineer specializing in semantic HTML5, modern CSS architecture, TypeScript/ES6+, and cloud-native APIs. I turn complex product ideas into fast, accessible software.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              Explore Projects
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="resume.html" class="btn btn-secondary">
+              View Resume
+            </a>
+            <a href="#contact" class="btn btn-ghost">
+              Let’s Talk
+            </a>
+          </div>
+
+          <dl class="hero-metrics" aria-label="Career highlights">
+            <div class="metric-item">
+              <dt>Experience</dt>
+              <dd>5+ Years</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Shipped Apps</dt>
+              <dd>24+</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Lighthouse Score</dt>
+              <dd>99/100</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="Developer profile card">
+          <div class="profile-card">
+            <div class="profile-card-header">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="file-tab">developer.config.js</span>
+            </div>
+
+            <div class="profile-card-body">
+              <div class="avatar-row">
+                <img
+                  src="assets/images/avatar.svg"
+                  alt="Illustrated avatar of Alex Rivera"
+                  class="avatar-img"
+                  width="76"
+                  height="76"
+                >
+                <div>
+                  <h2 class="profile-name">Alex Rivera</h2>
+                  <p class="profile-role">Senior Frontend &amp; Full-Stack Engineer</p>
+                  <p class="profile-location">San Francisco, CA · Remote Ready</p>
+                </div>
+              </div>
+
+              <pre class="code-snippet"><code><span class="tok-kw">export const</span> <span class="tok-var">engineer</span> = {
+  <span class="tok-prop">focus</span>: [<span class="tok-str">'UI Systems'</span>, <span class="tok-str">'APIs'</span>, <span class="tok-str">'Performance'</span>],
+  <span class="tok-prop">stack</span>: [<span class="tok-str">'ES6+'</span>, <span class="tok-str">'TypeScript'</span>, <span class="tok-str">'React'</span>, <span class="tok-str">'Node'</span>],
+  <span class="tok-prop">values</span>: <span class="tok-str">'Accessibility &amp; Clean Architecture'</span>,
+  <span class="tok-prop">openToWork</span>: <span class="tok-bool">true</span>
+};</code></pre>
+
+              <div class="profile-links">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">GitHub ↗</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">LinkedIn ↗</a>
+                <a href="resume.html" aria-label="Open printable resume">CV / PDF ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- ABOUT ME & RESUME CREDENTIALS ---------- -->
+    <section class="about section" id="about">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">01 / About &amp; Credentials</p>
+          <h2 class="section-title">Engineering with clarity, speed, and craft</h2>
+          <p class="section-lead">
+            Bridging thoughtful product design with rock-solid systems engineering across startups and enterprise teams.
+          </p>
+        </header>
+
+        <div class="about-grid">
+          <article class="about-bio card reveal">
+            <h3>Who I Am</h3>
+            <p>
+              Over the past 5+ years, I’ve architected design systems, real-time analytics dashboards, and distributed Node.js/TypeScript backends serving hundreds of thousands of monthly users.
+            </p>
+            <p>
+              I care deeply about web standards—semantic HTML5, WCAG accessibility, Core Web Vitals optimization, and maintainable CSS/JS without unnecessary bloat.
+            </p>
+
+            <div class="credential-badges">
+              <div class="credential-chip">
+                <span class="chip-label">Degree</span>
+                <strong>B.S. Computer Science</strong>
+                <small>University of California · 2020</small>
+              </div>
+              <div class="credential-chip">
+                <span class="chip-label">Certification</span>
+                <strong>AWS Solutions Architect</strong>
+                <small>Associate · Verified 2024</small>
+              </div>
+            </div>
+
+            <div class="about-actions">
+              <a href="resume.html" class="btn btn-primary">Open Full Printable Resume</a>
+            </div>
+          </article>
+
+          <div class="timeline-card card reveal">
+            <h3>Experience Timeline</h3>
+            <ol class="timeline">
+              <li class="timeline-item">
+                <span class="timeline-date">2024 — Present</span>
+                <h4>Senior Full-Stack Engineer · CloudPulse</h4>
+                <p>Led frontend architecture and real-time telemetry UI, cutting bundle size by 42% and improving INP under 80ms.</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">2022 — 2024</span>
+                <h4>Software Engineer · FinScale Labs</h4>
+                <p>Built multi-tenant billing portals, REST/GraphQL APIs, and automated CI/CD pipelines across Vercel &amp; AWS.</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">2020 — 2022</span>
+                <h4>Frontend Developer · PixelForge Studio</h4>
+                <p>Delivered 12+ responsive web apps using semantic HTML5, modern CSS Grid/Flexbox, and accessible JavaScript.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- SKILLS GRID SECTION ---------- -->
+    <section class="skills section" id="skills">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">02 / Technical Stack</p>
+          <h2 class="section-title">Tools &amp; technologies I ship with</h2>
+          <p class="section-lead">
+            A pragmatic toolkit focused on reliability, developer ergonomics, and responsive user interfaces.
+          </p>
+        </header>
+
+        <div class="skills-grid">
+          <article class="skill-category card reveal">
+            <div class="skill-icon" aria-hidden="true">🎨</div>
+            <h3>Frontend &amp; UI</h3>
+            <p class="skill-desc">Accessible, mobile-first interfaces and component architectures.</p>
+            <ul class="skill-tags">
+              <li>HTML5 &amp; ARIA</li>
+              <li>CSS3 / Grid / Flexbox</li>
+              <li>TailwindCSS</li>
+              <li>JavaScript (ES6+)</li>
+              <li>TypeScript</li>
+              <li>React / Next.js</li>
+            </ul>
+          </article>
+
+          <article class="skill-category card reveal">
+            <div class="skill-icon" aria-hidden="true">⚙️</div>
+            <h3>Backend &amp; Data</h3>
+            <p class="skill-desc">Scalable APIs, relational data modeling, and real-time streams.</p>
+            <ul class="skill-tags">
+              <li>Node.js &amp; Express</li>
+              <li>Python / FastAPI</li>
+              <li>PostgreSQL</li>
+              <li>Redis</li>
+              <li>REST &amp; GraphQL</li>
+              <li>WebSockets</li>
+            </ul>
+          </article>
+
+          <article class="skill-category card reveal">
+            <div class="skill-icon" aria-hidden="true">☁️</div>
+            <h3>Cloud &amp; Deployment</h3>
+            <p class="skill-desc">Zero-downtime shipping, edge caching, and automated workflows.</p>
+            <ul class="skill-tags">
+              <li>Vercel</li>
+              <li>Netlify</li>
+              <li>GitHub Pages / Actions</li>
+              <li>Docker</li>
+              <li>AWS (S3, Lambda)</li>
+              <li>Cloudflare</li>
+            </ul>
+          </article>
+
+          <article class="skill-category card reveal">
+            <div class="skill-icon" aria-hidden="true">🧪</div>
+            <h3>Quality &amp; Craft</h3>
+            <p class="skill-desc">Automated testing, performance profiling, and design fidelity.</p>
+            <ul class="skill-tags">
+              <li>Playwright / Vitest</li>
+              <li>Core Web Vitals</li>
+              <li>WCAG 2.1 AA</li>
+              <li>Git &amp; Code Review</li>
+              <li>Figma to Code</li>
+              <li>CI/CD</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- FEATURED PROJECTS SECTION ---------- -->
+    <section class="projects section" id="projects">
+      <div class="container">
+        <header class="section-header section-header-row reveal">
+          <div>
+            <p class="section-eyebrow">03 / Featured Work</p>
+            <h2 class="section-title">Selected technical projects</h2>
+            <p class="section-lead">
+              Filter by domain or click any project card to inspect architecture notes, metrics, and live links.
+            </p>
+          </div>
+
+          <div class="project-filters" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack</button>
+            <button type="button" class="filter-btn" data-filter="frontend">Frontend</button>
+            <button type="button" class="filter-btn" data-filter="cloud">Cloud &amp; DevOps</button>
+          </div>
+        </header>
+
+        <div class="projects-grid" id="projects-grid" aria-live="polite">
+          <!-- Populated dynamically by js/projects.js for maintainability -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- CONTACT SECTION ---------- -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">04 / Get In Touch</p>
+          <h2 class="section-title">Let’s build something great together</h2>
+          <p class="section-lead">
+            Have a role, project, or collaboration in mind? Send a message directly or copy my email in one click.
+          </p>
+        </header>
+
+        <div class="contact-grid">
+          <aside class="contact-info card reveal">
+            <h3>Direct Channels</h3>
+            <p>
+              I typically respond within 24 hours. Open to full-time engineering roles, advisory work, and open-source collaborations.
+            </p>
+
+            <div class="email-box">
+              <div>
+                <span class="email-label">Email Address</span>
+                <a href="mailto:alex.rivera.dev@example.com" class="email-value" id="email-address">alex.rivera.dev@example.com</a>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="copy-email-btn">
+                Copy
+              </button>
+            </div>
+
+            <ul class="social-links" aria-label="Social and developer profiles">
+              <li>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-link">
+                  <span>GitHub</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link">
+                  <span>LinkedIn</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-link">
+                  <span>X / Twitter</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="resume.html" class="social-link">
+                  <span>Printable Resume</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ul>
+          </aside>
+
+          <!-- Netlify Forms compatible out of the box when hosted on Netlify -->
+          <form class="contact-form card reveal" id="contact-form" name="contact" method="POST" data-netlify="true" novalidate>
+            <input type="hidden" name="form-name" value="contact">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Jane Doe" required autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="jane@company.com" required autocomplete="email">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Senior Frontend Role / Project Inquiry" required>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about your team, timeline, or idea..." required></textarea>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary">Send Message</button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year">2026</span> Alex Rivera. Crafted with semantic HTML5, CSS3 &amp; ES6+.</p>
+      <div class="footer-links">
+        <a href="#top">Back to top ↑</a>
+        <a href="resume.html">Resume</a>
+        <a href="#projects">Projects</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAILS MODAL ==================== -->
+  <div
+    class="modal-backdrop"
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <div class="modal-media">
+        <img id="modal-image" src="" alt="" />
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span class="modal-category" id="modal-category"></span>
+          <span class="modal-year" id="modal-year"></span>
+        </div>
+        <h2 class="modal-title" id="modal-title"></h2>
+        <p class="modal-summary" id="modal-summary"></p>
+
+        <div class="modal-section">
+          <h3>Key Highlights &amp; Impact</h3>
+          <ul class="modal-highlights" id="modal-highlights"></ul>
+        </div>
+
+        <div class="modal-section">
+          <h3>Tech Stack</h3>
+          <ul class="modal-tech" id="modal-tech"></ul>
+        </div>
+
+        <div class="modal-actions">
+          <a href="#" id="modal-live-link" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            Live Demo ↗
+          </a>
+          <a href="#" id="modal-repo-link" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+            Source Code ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/projects.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

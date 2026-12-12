@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Rivera — Resume / CV</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+      padding: 2rem 1rem;
+    }
+    .toolbar {
+      max-width: 850px;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .sheet {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem 2.75rem;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+    h1 { margin: 0; font-size: 1.9rem; letter-spacing: -0.02em; }
+    .role { margin: 0.2rem 0 0; color: var(--accent); font-weight: 600; font-size: 1rem; }
+    .contact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: right;
+    }
+    .contact-list a { color: inherit; text-decoration: none; }
+    section { margin-bottom: 1.4rem; }
+    h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+      margin: 0 0 0.8rem;
+    }
+    .entry { margin-bottom: 1rem; }
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-weight: 700;
+    }
+    .entry-date { color: var(--muted); font-weight: 500; font-size: 0.9rem; }
+    ul.bullets { margin: 0.35rem 0 0; padding-left: 1.2rem; color: var(--muted); font-size: 0.94rem; }
+    ul.bullets li { margin-bottom: 0.25rem; }
+    .skills-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.5rem 1.25rem;
+      font-size: 0.92rem;
+    }
+    @media (max-width: 640px) {
+      .sheet { padding: 1.5rem; }
+      .contact-list { text-align: left; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html" class="btn">← Back to Portfolio</a>
+    <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <article class="sheet">
+    <header>
+      <div>
+        <h1>Alex Rivera</h1>
+        <p class="role">Senior Full-Stack &amp; Frontend Software Engineer</p>
+      </div>
+      <ul class="contact-list">
+        <li>San Francisco, CA (Remote Ready)</li>
+        <li><a href="mailto:alex.rivera.dev@example.com">alex.rivera.dev@example.com</a></li>
+        <li>github.com/alexrivera · linkedin.com/in/alexrivera</li>
+      </ul>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p style="margin:0;color:var(--muted);font-size:0.95rem;">
+        Full-Stack Software Engineer with 5+ years of experience building high-performance web applications, accessible design systems, and distributed Node.js/TypeScript APIs. Focused on Core Web Vitals, clean architecture, and reliable cloud deployments.
+      </p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div class="entry">
+        <div class="entry-top">
+          <span>Senior Full-Stack Engineer — CloudPulse</span>
+          <span class="entry-date">2024 — Present</span>
+        </div>
+        <ul class="bullets">
+          <li>Architected a real-time observability dashboard serving 120k+ monthly active engineers with sub-80ms interaction latency.</li>
+          <li>Reduced client bundle footprint by 42% through code-splitting, semantic CSS tokens, and zero-overhead SVG iconography.</li>
+          <li>Mentored 4 engineers and established Playwright end-to-end visual regression checks in GitHub Actions.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span>Software Engineer — FinScale Labs</span>
+          <span class="entry-date">2022 — 2024</span>
+        </div>
+        <ul class="bullets">
+          <li>Built multi-tenant subscription billing portals and webhook orchestration backed by PostgreSQL and Redis.</li>
+          <li>Designed REST and GraphQL endpoints handling 4M+ daily requests with 99.98% uptime.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span>Frontend Developer — PixelForge Studio</span>
+          <span class="entry-date">2020 — 2022</span>
+        </div>
+        <ul class="bullets">
+          <li>Delivered 12+ responsive marketing and SaaS products using semantic HTML5, CSS Grid/Flexbox, and modern ES6+.</li>
+          <li>Led WCAG 2.1 AA accessibility audits, bringing keyboard navigation and screen-reader compliance across all client apps.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-list">
+        <div><strong>Frontend:</strong> HTML5, CSS3, TailwindCSS, JavaScript (ES6+), TypeScript, React, Next.js</div>
+        <div><strong>Backend:</strong> Node.js, Express, Python, FastAPI, PostgreSQL, Redis, GraphQL</div>
+        <div><strong>Cloud &amp; DevOps:</strong> Vercel, Netlify, GitHub Actions, Docker, AWS (S3, Lambda)</div>
+        <div><strong>Testing &amp; Quality:</strong> Playwright, Vitest, Lighthouse, WCAG 2.1 AA, Git</div>
+      </div>
+    </section>
+
+    <section style="margin-bottom:0;">
+      <h2>Education &amp; Certifications</h2>
+      <div class="entry" style="margin-bottom:0.4rem;">
+        <div class="entry-top">
+          <span>B.S. in Computer Science — University of California</span>
+          <span class="entry-date">2020</span>
+        </div>
+      </div>
+      <div class="entry" style="margin-bottom:0;">
+        <div class="entry-top">
+          <span>AWS Certified Solutions Architect – Associate</span>
+          <span class="entry-date">2024</span>
+        </div>
+      </div>
+    </section>
+  </article>
+</body>
+</html>

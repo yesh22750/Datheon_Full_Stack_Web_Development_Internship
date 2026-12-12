@@ -4,88 +4,88 @@
 (() => {
   const PROJECTS = [
     {
-      id: 'cloudpulse-telemetry',
-      title: 'CloudPulse Telemetry UI',
+      id: 'skypulse-weather-telemetry',
+      title: 'SkyPulse — Live Weather Telemetry',
       category: 'fullstack',
       categoryLabel: 'Full-Stack',
-      year: '2025',
+      year: '2026',
       image: 'assets/images/project-1.svg',
-      imageAlt: 'CloudPulse real-time observability dashboard mockup',
+      imageAlt: 'SkyPulse live weather telemetry dashboard mockup',
       shortDescription:
-        'Real-time distributed tracing and latency analytics dashboard handling 50k+ streaming events per second.',
+        'Real-time global city weather dashboard with humidity, wind, pressure, dynamic sky gradients, and 5-day forecast.',
       fullDescription:
-        'Built an end-to-end observability workspace that lets engineering teams inspect P95/P99 API latencies, trace bottlenecks across microservices, and configure anomaly alerts in real time.',
+        'Built a live weather telemetry app powered by Async/Await Fetch API with OpenWeatherMap support, keyless live Open-Meteo telemetry, dynamic weather-driven background gradients, and 5-day forecast cards.',
       highlights: [
-        'Streamed live telemetry over WebSockets with ring-buffer state batching to maintain 60fps UI updates.',
-        'Reduced initial JavaScript bundle size by 42% via route-level code splitting and CSS custom-property theming.',
-        'Added keyboard-navigable flamegraphs and WCAG 2.1 AA compliant high-contrast chart palettes.'
+        'Implemented asynchronous fetch() calls with try-catch error handling for invalid cities and network errors.',
+        'Dynamically shifts atmospheric background gradients for sunny, cloudy, rainy, snowy, and nighttime states.',
+        'Generated 5-day temperature forecast cards using Array.map() inside a responsive CSS Flexbox layout.'
       ],
-      tech: ['TypeScript', 'React', 'Node.js', 'WebSockets', 'PostgreSQL', 'Redis'],
-      liveUrl: 'https://example.com/cloudpulse',
-      repoUrl: 'https://github.com/alexrivera/cloudpulse-ui'
+      tech: ['HTML5', 'CSS Flexbox', 'ES6+ Async/Await', 'Fetch API', 'OpenWeatherMap'],
+      liveUrl: 'https://yesh22750.github.io/Datheon_Full_Stack_Web_Development_Internship/03-weather-telemetry-app/',
+      repoUrl: 'https://github.com/yesh22750/Datheon_Full_Stack_Web_Development_Internship/tree/main/03-weather-telemetry-app'
     },
     {
-      id: 'finscale-checkout',
-      title: 'FinScale Billing & Portal',
+      id: 'taskflow-productivity',
+      title: 'TaskFlow — Productivity & Task App',
       category: 'fullstack',
       categoryLabel: 'Full-Stack',
-      year: '2024',
+      year: '2026',
       image: 'assets/images/project-2.svg',
-      imageAlt: 'FinScale multi-tenant SaaS billing portal interface',
+      imageAlt: 'TaskFlow productivity and task management interface',
       shortDescription:
-        'Multi-tenant SaaS subscription engine, usage metering API, and self-serve customer invoice portal.',
+        'Full CRUD task manager with Work/Personal/Study categories, due dates, drag-and-drop ordering, and localStorage.',
       fullDescription:
-        'Designed and shipped a resilient billing platform supporting tiered seats, metered API quotas, idempotent webhook processing, and instant PDF invoice exports.',
+        'Designed and built a persistent task management workspace with complete Create, Read, Update, and Delete workflows, status/category/search filtering, and smooth completion animations.',
       highlights: [
-        'Implemented idempotency keys and dead-letter retry queues to eliminate duplicate charge edge cases.',
-        'Cut customer support billing tickets by 38% through a self-serve plan upgrade and tax-ID workflow.',
-        'Achieved 99.98% API uptime across multi-region deployments with automated Playwright checkout tests.'
+        'Managed application state cleanly with saveToLocalStorage() and loadFromLocalStorage() persistence helpers.',
+        'Added HTML5 drag-and-drop reordering alongside live status tabs (All, Active, Completed) and instant search.',
+        'Built accessible Edit Task modals, overdue date indicators, and animated task completion feedback.'
       ],
-      tech: ['Next.js', 'Express', 'PostgreSQL', 'Stripe API', 'Docker', 'Playwright'],
-      liveUrl: 'https://example.com/finscale',
-      repoUrl: 'https://github.com/alexrivera/finscale-portal'
+      tech: ['HTML5', 'CSS3 Transitions', 'ES6+ JavaScript', 'localStorage API', 'Drag & Drop'],
+      liveUrl: 'https://yesh22750.github.io/Datheon_Full_Stack_Web_Development_Internship/02-taskflow-app/',
+      repoUrl: 'https://github.com/yesh22750/Datheon_Full_Stack_Web_Development_Internship/tree/main/02-taskflow-app'
     },
     {
-      id: 'aether-design-system',
-      title: 'Aether UI Design System',
+      id: 'developer-portfolio-showcase',
+      title: 'Personal Developer Portfolio',
       category: 'frontend',
       categoryLabel: 'Frontend',
-      year: '2024',
+      year: '2026',
       image: 'assets/images/project-3.svg',
-      imageAlt: 'Aether UI accessible component library showcase',
+      imageAlt: 'Personal Developer Portfolio dark and light theme UI showcase',
       shortDescription:
-        'Zero-dependency accessible UI primitive kit with dark/light tokens, fluid grids, and interactive docs.',
+        'Mobile-first responsive developer portfolio with dark/light theme toggle, hamburger drawer, and printable CV.',
       fullDescription:
-        'Created a lightweight component system built on semantic HTML5, modern CSS Grid/Flexbox, and vanilla ES6+ behaviors for teams wanting speed without framework lock-in.',
+        'Constructed a semantic HTML5 and modern CSS3 portfolio featuring responsive Grid/Flexbox layouts, zero-flash theme switching, scroll-spy navigation, and interactive project case-study modals.',
       highlights: [
-        'Zero runtime dependencies; under 8KB gzipped for all interactive primitives (modals, tabs, drawers, toasts).',
-        'Scored 100/100 across Performance, Accessibility, Best Practices, and SEO in Google Lighthouse.',
-        'Automated visual regression testing and token syncing from Figma variables to CSS custom properties.'
+        'Implemented dark/light theme persistence in localStorage and WCAG-friendly keyboard modal focus management.',
+        'Built a dedicated print-optimized resume page (@media print) for one-click PDF export.',
+        'Configured mobile-first breakpoints and smooth IntersectionObserver scroll-reveal transitions.'
       ],
-      tech: ['HTML5', 'CSS3', 'TailwindCSS', 'ES6+ Modules', 'Vitest', 'WCAG 2.1'],
-      liveUrl: 'https://example.com/aether-ui',
-      repoUrl: 'https://github.com/alexrivera/aether-ui'
+      tech: ['HTML5', 'CSS3 Grid/Flexbox', 'ES6+ Modules', 'Accessibility', 'Responsive UI'],
+      liveUrl: 'https://yesh22750.github.io/Datheon_Full_Stack_Web_Development_Internship/01-developer-portfolio/',
+      repoUrl: 'https://github.com/yesh22750/Datheon_Full_Stack_Web_Development_Internship/tree/main/01-developer-portfolio'
     },
     {
-      id: 'edgekit-deploy',
-      title: 'EdgeKit Zero-Downtime CLI',
+      id: 'datheon-internship-hub',
+      title: 'Datheon Internship Hub & CI/CD',
       category: 'cloud',
       categoryLabel: 'Cloud & DevOps',
-      year: '2025',
+      year: '2026',
       image: 'assets/images/project-4.svg',
-      imageAlt: 'EdgeKit CI/CD deployment pipeline visualizer',
+      imageAlt: 'GitHub Actions automated deployment pipeline visualizer',
       shortDescription:
-        'Automated preview environment orchestrator and edge cache invalidation tool for static & JAMstack apps.',
+        'Multi-project static showcase hub with automated GitHub Actions deployment to GitHub Pages, Vercel, and Netlify.',
       fullDescription:
-        'Engineered a developer CLI and GitHub Actions workflow suite that spins up ephemeral PR preview URLs, runs Lighthouse budgets, and deploys production builds atomically.',
+        'Organized all internship deliverables into a unified repository with a root launchpad hub and automated GitHub Pages deployment workflows.',
       highlights: [
-        'Cut average PR feedback loops from 11 minutes to under 90 seconds with incremental artifact caching.',
-        'Integrated automated Core Web Vitals gates that block regressions before merging to main.',
-        'Supports seamless multi-target deployment across Vercel, Netlify, and GitHub Pages.'
+        'Configured GitHub Actions static site deployment workflows on every push to main.',
+        'Added ready-to-use vercel.json and netlify.toml static hosting configurations.',
+        'Unified all three web apps under a clean root showcase hub with zero build dependencies.'
       ],
-      tech: ['Node.js', 'GitHub Actions', 'Vercel', 'Netlify', 'Cloudflare', 'Bash'],
-      liveUrl: 'https://example.com/edgekit',
-      repoUrl: 'https://github.com/alexrivera/edgekit-cli'
+      tech: ['GitHub Actions', 'GitHub Pages', 'Vercel', 'Netlify', 'Git'],
+      liveUrl: 'https://yesh22750.github.io/Datheon_Full_Stack_Web_Development_Internship/',
+      repoUrl: 'https://github.com/yesh22750/Datheon_Full_Stack_Web_Development_Internship'
     }
   ];
 

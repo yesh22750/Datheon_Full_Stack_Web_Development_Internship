@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow — Modern productivity and task management app with categories, due dates, drag-and-drop reordering, search, and localStorage persistence.">
+  <title>TaskFlow — Productivity &amp; Task Manager</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('taskflow_theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', savedTheme || (prefersDark ? 'dark' : 'light'));
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== HEADER & SUMMARY STATS ==================== -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">✓</span>
+          <div>
+            <h1>TaskFlow</h1>
+            <p class="brand-subtitle">Organize work, study &amp; personal goals</p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle dark and light theme"
+          title="Switch theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Progress & Stats Bar -->
+      <section class="stats-bar" aria-label="Task progress summary">
+        <div class="stat-cards">
+          <div class="stat-card">
+            <span class="stat-label">Total</span>
+            <strong class="stat-value" id="stat-total">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Active</span>
+            <strong class="stat-value" id="stat-active">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Completed</span>
+            <strong class="stat-value" id="stat-completed">0</strong>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>Completion Progress</span>
+            <span id="progress-percent">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-role">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <main class="main-panel">
+      <!-- Task Creation Form -->
+      <section class="composer-card" aria-label="Create a new task">
+        <form id="task-form" class="task-form" novalidate>
+          <div class="input-primary-row">
+            <label class="sr-only" for="task-title">Task title</label>
+            <input
+              type="text"
+              id="task-title"
+              name="title"
+              placeholder="What needs to get done? (e.g., Prepare sprint demo)"
+              maxlength="140"
+              required
+              autocomplete="off"
+            >
+            <button type="submit" class="btn btn-primary" id="add-task-btn">
+              <span>+ Add Task</span>
+            </button>
+          </div>
+
+          <div class="input-options-row">
+            <div class="field-group">
+              <label for="task-category">Category</label>
+              <select id="task-category" name="category">
+                <option value="Work">Work</option>
+                <option value="Personal">Personal</option>
+                <option value="Study">Study</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="task-due-date">Due Date</label>
+              <input type="date" id="task-due-date" name="dueDate">
+            </div>
+
+            <div class="field-group">
+              <label for="task-priority">Priority</label>
+              <select id="task-priority" name="priority">
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <!-- Filters & Quick Search Toolbar -->
+      <section class="toolbar" aria-label="Filter and search tasks">
+        <div class="status-filters" role="group" aria-label="Filter tasks by status">
+          <button type="button" class="filter-tab is-active" data-status="all">
+            All <span class="tab-count" id="count-all">0</span>
+          </button>
+          <button type="button" class="filter-tab" data-status="active">
+            Active <span class="tab-count" id="count-active">0</span>
+          </button>
+          <button type="button" class="filter-tab" data-status="completed">
+            Completed <span class="tab-count" id="count-completed">0</span>
+          </button>
+        </div>
+
+        <div class="toolbar-controls">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <label class="sr-only" for="search-input">Search tasks</label>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Search tasks..."
+              autocomplete="off"
+            >
+          </div>
+
+          <label class="sr-only" for="category-filter">Filter by category</label>
+          <select id="category-filter" class="category-filter">
+            <option value="all">All Categories</option>
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Study">Study</option>
+          </select>
+
+          <button type="button" class="btn btn-ghost btn-sm" id="clear-completed-btn">
+            Clear Completed
+          </button>
+        </div>
+      </section>
+
+      <!-- Task List Container -->
+      <section class="task-list-section" aria-label="Task list">
+        <div class="list-hint">
+          <span>Tip: Drag tasks using the <strong>⋮⋮</strong> handle to reorder. All changes auto-save to <code>localStorage</code>.</span>
+        </div>
+
+        <ul class="task-list" id="task-list" aria-live="polite"></ul>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">📋</div>
+          <h2 id="empty-title">No tasks found</h2>
+          <p id="empty-desc">Add a new task above or adjust your active filters.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== EDIT TASK MODAL ==================== -->
+  <div
+    class="modal-backdrop"
+    id="edit-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="edit-modal-title"
+    hidden
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="edit-modal-title">Edit Task</h2>
+        <button type="button" class="icon-btn" id="edit-close-btn" aria-label="Close edit dialog">✕</button>
+      </div>
+
+      <form id="edit-form" class="edit-form" novalidate>
+        <input type="hidden" id="edit-task-id">
+
+        <div class="field-group">
+          <label for="edit-title">Task Title</label>
+          <input type="text" id="edit-title" maxlength="140" required>
+        </div>
+
+        <div class="edit-grid">
+          <div class="field-group">
+            <label for="edit-category">Category</label>
+            <select id="edit-category">
+              <option value="Work">Work</option>
+              <option value="Personal">Personal</option>
+              <option value="Study">Study</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="edit-due-date">Due Date</label>
+            <input type="date" id="edit-due-date">
+          </div>
+
+          <div class="field-group">
+            <label for="edit-priority">Priority</label>
+            <select id="edit-priority">
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="edit-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
